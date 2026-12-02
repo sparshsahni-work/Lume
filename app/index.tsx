@@ -1,14 +1,39 @@
-import { Text, View } from "react-native";
+import { useAuth } from "@clerk/expo";
+import { Redirect } from "expo-router";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, View } from "react-native";
+
+// import { useLanguageStore } from "@/store/languageStore";
 
 export default function Index() {
-  return (
-    <View className="flex-1 items-center justify-center bg-white">
-      <Text className="text-xl font-bold text-blue-500">
-        Welcome to Nativewind!
-      </Text>
-      <Text className='mt-2 h2 text-center color-lingua-purple '>
-        Edit <Text className='font-bold'>src/app/index.tsx</Text> to get started.
-      </Text>
-    </View>
-  );
+  // const { isSignedIn, isLoaded } = useAuth();
+  // const { selectedLanguage } = useLanguageStore();
+  // const [languageHydrated, setLanguageHydrated] = useState(
+  //   useLanguageStore.persist.hasHydrated()
+  // );
+
+  // useEffect(() => {
+  //   if (languageHydrated) return;
+  //   return useLanguageStore.persist.onFinishHydration(() =>
+  //     setLanguageHydrated(true)
+  //   );
+  // }, [languageHydrated]);
+
+  // if (!isLoaded || !languageHydrated) {
+  //   return (
+  //     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+  //       <ActivityIndicator size="large" color="#6c4ef5" />
+  //     </View>
+  //   );
+  // }
+
+  // if (!isSignedIn) {
+    return <Redirect href="/onboarding" />;
+  // }
+
+  // if (!selectedLanguage) {
+  //   return <Redirect href="/language-select" />;
+  // }
+
+  // return <Redirect href="/(tabs)" />;
 }
